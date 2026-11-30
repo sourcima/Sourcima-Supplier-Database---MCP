@@ -6,6 +6,31 @@ Official Model Context Protocol (MCP) integration for the [Sourcima manufacturin
 
 Sourcima helps engineers, procurement teams and sourcing professionals find manufacturing partners for CNC machining, sheet metal fabrication, injection moulding, additive manufacturing (3D printing), die casting, extrusion and other supported industrial processes.
 
+## About Sourcima
+
+[Sourcima](https://sourcima.com) is a digital manufacturing sourcing and procurement platform that connects buyers directly with custom manufacturers. It combines an openly accessible manufacturing supplier database with a digital request for quotation (RFQ) workflow, giving buyers direct visibility of manufacturers, their capabilities, locations and publicly listed certifications.
+
+### For manufacturers and suppliers
+
+Manufacturers can create a supplier account, build and publish a public company profile, and showcase their manufacturing capabilities, production processes, materials, finishing capabilities, certifications and industries served. Public profiles help manufacturers become discoverable to engineers, procurement teams and potential customers through the [supplier database](https://app.sourcima.com/company) and compatible AI assistants. Eligible suppliers with approved RFQ access can also receive relevant manufacturing enquiries and submit quotations through the platform.
+
+### For buyers and procurement teams
+
+Buyers can search for custom manufacturers, explore and compare supplier profiles, and identify suitable manufacturing partners based on their project requirements. Through the Sourcima platform, buyers can upload 3D CAD models and technical drawings, specify part requirements, create and submit RFQs (Requests for Quotations), receive and compare supplier quotations, and manage their sourcing workflow.
+
+### Six core manufacturing technologies
+
+Sourcima supports supplier discovery and custom part sourcing across six core [manufacturing technologies](https://sourcima.com/services):
+
+- [CNC Machining](https://sourcima.com/services/cnc-machining)
+- [Sheet Metal Fabrication](https://sourcima.com/services/sheet-metal-fabrication)
+- [Injection Moulding](https://sourcima.com/services/injection-moulding)
+- [Industrial 3D Printing (Additive Manufacturing)](https://sourcima.com/services/additive-manufacturing)
+- [Die Casting](https://sourcima.com/services/die-casting)
+- [Profile Extrusion](https://sourcima.com/services/profile-extrusion)
+
+The public MCP integration extends Sourcima's supplier discovery capabilities to compatible AI assistants. It provides read-only access to public manufacturer information; supplier account management, CAD uploads, RFQ submission and quotation management take place on the Sourcima platform, not through the public MCP tools.
+
 ## Connect to Sourcima
 
 | Setting | Value |
