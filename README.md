@@ -1,2 +1,134 @@
-# Sourcima-Supplier-Database---MCP
-Sourcima Supplier Database MCP server for AI-powered manufacturing supplier discovery, industrial sourcing and procurement.
+# Sourcima Supplier Database — MCP Server
+
+Official Model Context Protocol (MCP) integration for the [Sourcima manufacturing supplier database](https://sourcima.com/supplier-database). Discover manufacturing companies, compare publicly listed capabilities and certifications, and retrieve supplier profiles through compatible AI assistants.
+
+Sourcima helps engineers, procurement teams and sourcing professionals find manufacturing partners for CNC machining, sheet metal fabrication, injection moulding, additive manufacturing (3D printing), die casting, extrusion and other supported industrial processes.
+
+## Connect to Sourcima
+
+| Setting | Value |
+| --- | --- |
+| MCP server URL | `https://app.sourcima.com/mcp` |
+| Transport | Streamable HTTP |
+| Authentication | None for the public read-only tools; service access controls and limits apply |
+| Server name | `sourcima-public-directory` |
+| Server version | `1.0.0` |
+
+The server is hosted by Sourcima. **No local installation, API key, database download or server deployment is required.** This repository provides integration documentation, not the server implementation.
+
+### AI assistants and MCP clients
+
+For the latest Sourcima connection options, visit [AI Integrations](https://app.sourcima.com/company/ai-integrations).
+
+- **ChatGPT:** where custom remote MCP apps/connectors are supported, create a custom connection with the server URL above and no authentication. Availability depends on your account and workspace settings. This repository does not imply approval or listing in the ChatGPT app directory.
+- **Claude:** where remote custom connectors are supported, add the server URL as a custom connector.
+- **Cursor:** add the following configuration to your MCP settings (for example, `.cursor/mcp.json`).
+- **Other MCP clients:** use the same URL with Streamable HTTP if the client supports remote MCP servers. Check the client's documentation; not every AI assistant supports custom remote MCP.
+
+```json
+{
+  "mcpServers": {
+    "sourcima": {
+      "url": "https://app.sourcima.com/mcp"
+    }
+  }
+}
+```
+
+For VS Code clients using the `.vscode/mcp.json` format:
+
+```json
+{
+  "servers": {
+    "sourcima": {
+      "type": "http",
+      "url": "https://app.sourcima.com/mcp"
+    }
+  }
+}
+```
+
+## Manufacturing supplier discovery tools
+
+| Tool | Purpose |
+| --- | --- |
+| `get_available_filters` | Discover valid manufacturing capabilities, processes, materials, certifications, countries and other filter values. |
+| `search_suppliers` | Search the public supplier database with supported filters and pagination. Returns supplier cards, matching totals and profile links. |
+| `get_supplier_profile` | Retrieve a public manufacturer profile by company UUID, including available capabilities, certifications, website and general company contact information. |
+
+All three tools are read-only. They do not submit RFQs, modify accounts or access private supplier information.
+
+See the [complete tool reference](docs/tools.md) for input parameters and validation rules.
+
+## Example supplier search
+
+Ask your connected AI assistant:
+
+> Find five UK CNC machining suppliers. Include their locations, capabilities, certifications and direct Sourcima supplier profile links.
+
+First discover the available filter tokens with `get_available_filters`:
+
+```json
+{"category":"capability","limit":50}
+```
+
+Then call `search_suppliers` with the appropriate tokens:
+
+```json
+{
+  "country": ["gb"],
+  "capability": ["cnc-machining"],
+  "page": 1,
+  "pageSize": 5
+}
+```
+
+Use a returned `companyId` with `get_supplier_profile` to retrieve more public details.
+
+For ISO 9001, ISO 13485, AS9100 or other certification searches, look up the current supported certification values first. Do not guess filter slugs. The `q` field searches company names, not general manufacturing requirements.
+
+More [example tool arguments](examples/) are available in this repository.
+
+## Supplier database and manufacturing sourcing
+
+The public directory supports structured searches across available:
+
+- Manufacturing capabilities and production processes
+- Countries and company locations
+- Materials and material families
+- Finishing processes
+- Industries and certifications
+- Manufacturer types and company sizes
+
+Available filters and supplier coverage can change. Supplier-reported capabilities and certification information should be confirmed directly with the manufacturer. Sourcima does not independently audit every certification or guarantee suitability for a particular project.
+
+Browse the [manufacturing supplier database](https://sourcima.com/supplier-database) or [search the public directory](https://app.sourcima.com/company) directly.
+
+## MCP Registry metadata
+
+The [server.json](server.json) file describes the hosted remote server for MCP Registry publishing. The proposed registry identifier is `io.github.sourcima/supplier-database`. This repository alone does not register the server with the official registry or any AI provider's directory.
+
+## Licensing and acceptable use
+
+Copyright © 2026 Sourcima.
+
+The original documentation is licensed under [CC BY-NC-ND 4.0](LICENSE). Commercial reuse of the licensed documentation and distribution of modified versions are not permitted under that licence. Configuration snippets and example arguments may be copied and adapted as necessary for authorised connections and ordinary supplier discovery, including business procurement.
+
+The licence does **not** grant rights to the hosted MCP service, proprietary software, supplier database, supplier records or trademarks. Bulk extraction, scraping, resale, commercial redistribution and use of supplier data to build competing databases are not authorised by publication of this repository. Service use is governed separately by Sourcima's applicable terms and law.
+
+**Commercial licensing:** contact [Sourcima](https://sourcima.com) for written permission for commercial reuse or data licensing. See [licensing and data use](docs/licensing-and-data-use.md).
+
+## Security and updates
+
+- [Security policy](SECURITY.md)
+- [Changelog](CHANGELOG.md)
+- [Tool reference](docs/tools.md)
+- [Example requests](examples/)
+
+## Official links
+
+- Website: https://sourcima.com
+- Supplier database: https://sourcima.com/supplier-database
+- Public manufacturer directory: https://app.sourcima.com/company
+- AI integrations: https://app.sourcima.com/company/ai-integrations
+- Remote MCP endpoint: https://app.sourcima.com/mcp
