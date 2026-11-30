@@ -4,7 +4,7 @@
   "title": "Sourcima Supplier Database MCP",
   "description": "Search manufacturing suppliers by location, capabilities, processes, materials and certifications.",
   "version": "1.0.0",
-  "websiteUrl": "https://sourcima.com/supplier-database",
+  "websiteUrl": "https://app.sourcima.com/company",
   "repository": {
     "url": "https://github.com/sourcima/Sourcima-Supplier-Database---MCP",
     "source": "github"
