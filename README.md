@@ -108,15 +108,21 @@ Browse the [manufacturing supplier database](https://sourcima.com/supplier-datab
 
 The [server.json](server.json) file describes the hosted remote server for MCP Registry publishing. The proposed registry identifier is `io.github.sourcima/supplier-database`. This repository alone does not register the server with the official registry or any AI provider's directory.
 
-## Licensing and acceptable use
+## Licensing and commercial permissions
 
-Copyright © 2026 Sourcima.
+Copyright © 2026 Sourcima Ltd.
 
-The original documentation is licensed under [CC BY-NC-ND 4.0](LICENSE). Commercial reuse of the licensed documentation and distribution of modified versions are not permitted under that licence. Configuration snippets and example arguments may be copied and adapted as necessary for authorised connections and ordinary supplier discovery, including business procurement.
+**This is a public documentation repository, not an open-source release of the Sourcima application or a commercial licence to the supplier database.**
 
-The licence does **not** grant rights to the hosted MCP service, proprietary software, supplier database, supplier records or trademarks. Bulk extraction, scraping, resale, commercial redistribution and use of supplier data to build competing databases are not authorised by publication of this repository. Service use is governed separately by Sourcima's applicable terms and law.
+Original documentation is licensed under [CC BY-NC-ND 4.0](LICENSE). Commercial reuse of licensed documentation and sharing adapted versions require separate permission unless otherwise permitted by law. Configuration examples and registry metadata may be used as necessary for authorised client connections and accurate integration listings.
 
-**Commercial licensing:** contact [support@sourcima.com](support@sourcima.com) for written permission for commercial reuse or data licensing. See [licensing and data use](docs/licensing-and-data-use.md).
+The documentation licence does not extend to the hosted service, proprietary software, supplier database, supplier records or branding. Ordinary business supplier discovery is distinct from commercial exploitation of the database.
+
+Sourcima does not grant permission through this repository for bulk extraction, systematic harvesting, resale, commercial redistribution, creation of competing directories or data products, systematic collection for AI training or persistent retrieval datasets, or circumvention of technical safeguards. Separate authorisation is required where applicable. Service use remains governed by the [Terms of Service](https://sourcima.com/terms) and applicable law.
+
+**Commercial licensing and permissions:** [support@sourcima.com](mailto:support@sourcima.com).
+
+Read the [full licensing and supplier data-use notice](docs/licensing-and-data-use.md), including permitted sourcing use, attribution, commercial permissions, AI data use and enforcement.
 
 ## Security and updates
 
