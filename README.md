@@ -116,7 +116,7 @@ The original documentation is licensed under [CC BY-NC-ND 4.0](LICENSE). Commerc
 
 The licence does **not** grant rights to the hosted MCP service, proprietary software, supplier database, supplier records or trademarks. Bulk extraction, scraping, resale, commercial redistribution and use of supplier data to build competing databases are not authorised by publication of this repository. Service use is governed separately by Sourcima's applicable terms and law.
 
-**Commercial licensing:** contact [Sourcima](https://sourcima.com) for written permission for commercial reuse or data licensing. See [licensing and data use](docs/licensing-and-data-use.md).
+**Commercial licensing:** contact [support@sourcima.com](support@sourcima.com) for written permission for commercial reuse or data licensing. See [licensing and data use](docs/licensing-and-data-use.md).
 
 ## Security and updates
 
