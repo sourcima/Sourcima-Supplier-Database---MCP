@@ -2,7 +2,9 @@
 
 ![Sourcima manufacturing supplier database showing UK CNC machining suppliers and search filters](sourcima-supplier-database.webp)
 
-Official Model Context Protocol (MCP) integration for the [Sourcima manufacturing supplier database](https://sourcima.com/supplier-database). Discover manufacturing companies, compare publicly listed capabilities and certifications, and retrieve supplier profiles through compatible AI assistants.
+Official Model Context Protocol (MCP) server for the [Sourcima manufacturing supplier database](https://sourcima.com/supplier-database), enabling AI-powered supplier discovery, industrial sourcing and procurement. Search for custom manufacturers by country, manufacturing capabilities, production processes, materials and certifications, and retrieve public supplier profiles through compatible AI assistants.
+
+**[Search the public manufacturer directory](https://app.sourcima.com/company) · [Connect your AI assistant](https://app.sourcima.com/company/ai-integrations) · [MCP tool reference](docs/tools.md)**
 
 Sourcima helps engineers, procurement teams and sourcing professionals find manufacturing partners for CNC machining, sheet metal fabrication, injection moulding, additive manufacturing (3D printing), die casting, extrusion and other supported industrial processes.
 
@@ -86,6 +88,18 @@ For VS Code clients using the `.vscode/mcp.json` format:
 All three tools are read-only. They do not submit RFQs, modify accounts or access private supplier information.
 
 See the [complete tool reference](docs/tools.md) for input parameters and validation rules.
+
+## AI-powered manufacturing supplier search use cases
+
+Use the Sourcima MCP server for targeted manufacturer discovery and supplier research from a compatible AI assistant:
+
+- **Precision engineering and CNC supplier search:** find CNC machining companies by country, supported machining processes and publicly listed quality certifications.
+- **Medical device manufacturing sourcing:** identify manufacturers with a relevant ISO 13485 certification filter and the required production capabilities.
+- **Aerospace supplier discovery:** search for manufacturers with relevant aerospace quality certifications and processes, where supported by the live filter catalogue.
+- **Custom part and prototype sourcing:** discover injection moulding, sheet metal fabrication, industrial 3D printing, die casting and profile extrusion suppliers based on manufacturing requirements.
+- **Supplier qualification and comparison:** retrieve public manufacturer profiles, compare listed capabilities and follow direct profile links to investigate potential suppliers.
+
+Sourcima provides structured supplier discovery rather than relying on a general web search alone. Use the live filter catalogue to resolve supported values and verify suitability and certification status directly with the manufacturer.
 
 ## Example supplier search
 
