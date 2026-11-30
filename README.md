@@ -1,5 +1,7 @@
 # Sourcima Supplier Database — MCP Server
 
+![Sourcima manufacturing supplier database showing UK CNC machining suppliers and search filters](sourcima-supplier-database.webp)
+
 Official Model Context Protocol (MCP) integration for the [Sourcima manufacturing supplier database](https://sourcima.com/supplier-database). Discover manufacturing companies, compare publicly listed capabilities and certifications, and retrieve supplier profiles through compatible AI assistants.
 
 Sourcima helps engineers, procurement teams and sourcing professionals find manufacturing partners for CNC machining, sheet metal fabrication, injection moulding, additive manufacturing (3D printing), die casting, extrusion and other supported industrial processes.
