@@ -2,7 +2,7 @@
 
 ![Sourcima manufacturing supplier database showing UK CNC machining suppliers and search filters](Git%20Repo%20Screenshot.webp)
 
-Official Model Context Protocol (MCP) server for the [Sourcima manufacturing supplier database](https://sourcima.com/supplier-database), enabling AI-powered supplier discovery, industrial sourcing and procurement. Search for custom manufacturers by country, manufacturing capabilities, production processes, materials and certifications, and retrieve public supplier profiles through compatible AI assistants.
+Official Model Context Protocol (MCP) server for the [Sourcima manufacturing supplier database](https://sourcima.com/supplier-database), enabling AI-powered supplier discovery, industrial sourcing and procurement. Search for custom manufacturers by country, region, city, distance radius, manufacturing capabilities, production processes, materials and certifications, and retrieve public supplier profiles through compatible AI assistants.
 
 **[Search the public manufacturer directory](https://app.sourcima.com/company) · [Connect your AI assistant](https://app.sourcima.com/company/ai-integrations) · [MCP tool reference](docs/tools.md)**
 
@@ -49,7 +49,7 @@ The server is hosted by Sourcima. **No local installation, API key, database dow
 
 For the latest Sourcima connection options, visit [AI Integrations](https://app.sourcima.com/company/ai-integrations).
 
-- **ChatGPT:** where custom remote MCP apps/connectors are supported, create a custom connection with the server URL above and no authentication. Availability depends on your account and workspace settings. This repository does not imply approval or listing in the ChatGPT app directory.
+- **ChatGPT:** where custom remote MCP apps/connectors are supported, create a custom connection with the server URL above and no authentication. Availability depends on your account and workspace settings. If your client displays an older tool schema, refresh or reconnect where supported. The current server schema is authoritative.
 - **Claude:** where remote custom connectors are supported, add the server URL as a custom connector.
 - **Cursor:** add the following configuration to your MCP settings (for example, `.cursor/mcp.json`).
 - **Other MCP clients:** use the same URL with Streamable HTTP if the client supports remote MCP servers. Check the client's documentation; not every AI assistant supports custom remote MCP.
@@ -81,9 +81,9 @@ For VS Code clients using the `.vscode/mcp.json` format:
 
 | Tool | Purpose |
 | --- | --- |
-| `get_available_filters` | Discover valid manufacturing capabilities, processes, materials, certifications, countries and other filter values. |
-| `search_suppliers` | Search the public supplier database with supported filters and pagination. Returns supplier cards, matching totals and profile links. |
-| `get_supplier_profile` | Retrieve a public manufacturer profile by company UUID, including available capabilities, certifications, website and general company contact information. |
+| `get_available_filters` | Discover manufacturing categories, primary processes, finishing operations, materials, quality certifications, technical qualifications, compliance registrations and location filter values. |
+| `search_suppliers` | Search by manufacturing requirements, city/region or proximity (10–5,000 km), with optional AND/OR matching and distance sorting. Returns supplier cards, totals, profile links and distance when available. |
+| `get_supplier_profile` | Retrieve public manufacturing capabilities, primary processes, finishing operations, grouped certifications and qualifications, company address, website and general contact information. |
 
 All three tools are read-only. They do not submit RFQs, modify accounts or access private supplier information.
 
@@ -93,6 +93,8 @@ See the [complete tool reference](docs/tools.md) for input parameters and valida
 
 Use the Sourcima MCP server for targeted manufacturer discovery and supplier research from a compatible AI assistant:
 
+- **Local manufacturing supplier search:** find CNC machining, laser cutting or other manufacturers within a specified radius of a city, town, postcode or coordinates, and sort by distance.
+- **Multi-process supplier search:** require both CNC milling and CNC turning, or accept either, using explicit AND/OR matching.
 - **Precision engineering and CNC supplier search:** find CNC machining companies by country, supported machining processes and publicly listed quality certifications.
 - **Medical device manufacturing sourcing:** identify manufacturers with a relevant ISO 13485 certification filter and the required production capabilities.
 - **Aerospace supplier discovery:** search for manufacturers with relevant aerospace quality certifications and processes, where supported by the live filter catalogue.
@@ -128,6 +130,22 @@ Use a returned `companyId` with `get_supplier_profile` to retrieve more public d
 
 For ISO 9001, ISO 13485, AS9100 or other certification searches, look up the current supported certification values first. Do not guess filter slugs. The `q` field searches company names, not general manufacturing requirements.
 
+### Find the nearest machining suppliers within 50 km of London
+
+```json
+{
+  "country": ["gb"],
+  "capability": ["cnc-machining"],
+  "near": {"location": "London", "radiusKm": 50},
+  "sortBy": "distance",
+  "pageSize": 5
+}
+```
+
+Use a named origin or both latitude and longitude, not both forms together. The radius must be a whole number between 10 and 5,000 km. Returned `distanceKm` is proximity distance, not driving distance. Coordinate-only searches do not disclose the origin in shareable URLs. To require every selected value within a manufacturing filter, use `matchModes`, for example `{"process":"all"}`. The default remains OR (`any`).
+
+These arguments are defined in the production server schema as of 7 December 2026. Some MCP clients may still expose older schemas; inspect `tools/list` and refresh where supported. Availability is subject to service settings. See the [tool reference](docs/tools.md) for current implementation limitations.
+
 More [example tool arguments](examples/) are available in this repository.
 
 ## Supplier database and manufacturing sourcing
@@ -135,10 +153,11 @@ More [example tool arguments](examples/) are available in this repository.
 The public directory supports structured searches across available:
 
 - Manufacturing capabilities and production processes
-- Countries and company locations
+- Countries, regions, cities and radius-based proximity search
+- Distance sorting and per-filter AND/OR matching
 - Materials and material families
 - Finishing processes
-- Industries and certifications
+- Industries, quality certifications, technical qualifications and compliance registrations
 - Manufacturer types and company sizes
 
 Available filters and supplier coverage can change. Supplier-reported capabilities and certification information should be confirmed directly with the manufacturer. Sourcima does not independently audit every certification or guarantee suitability for a particular project.
