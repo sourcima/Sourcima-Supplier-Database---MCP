@@ -1,0 +1,15 @@
+{
+  "country": [
+    "gb"
+  ],
+  "capability": [
+    "cnc-machining"
+  ],
+  "near": {
+    "location": "London",
+    "radiusKm": 50
+  },
+  "sortBy": "distance",
+  "page": 1,
+  "pageSize": 5
+}
